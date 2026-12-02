@@ -14,7 +14,7 @@ Your administrator provides the control plane URL and an enrollment token.
 | Platform | File | Status |
 |---|---|---|
 | **Linux** x86_64 | `omnisase-agent-<version>-linux-x86_64.tar.gz` | Validated, including real-network end-to-end tests. |
-| **Windows** 10/11 x64 | `OmniSASE-<version>-x64.msi` | Service and tunnel validated on Windows 10; installer **unsigned** (SmartScreen will warn). Tray app and full kill switch not yet validated. |
+| **Windows** 10/11 x64 | `OmniSASE-<version>-x64.msi` | Service, tunnel and tray app validated on Windows 10; installer **unsigned** (SmartScreen will warn). Full kill switch not yet validated. |
 | **macOS** 13+ (Apple Silicon and Intel) | `OmniSASE-<version>.dmg` | Developer ID signed and notarized. Extension install and enrollment validated; tunnel traffic not yet validated. |
 
 ## Verify your download
