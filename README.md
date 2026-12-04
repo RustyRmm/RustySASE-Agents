@@ -1,10 +1,10 @@
-# OmniSASE Agents
+# RustySASE Agents
 
-Installable releases of the OmniSASE endpoint agents. This repository holds **binaries only**: no source code.
+Installable releases of the RustySASE endpoint agents. This repository holds **binaries only**: no source code.
 Downloads are attached to each [release](../../releases).
 
-OmniSASE is a self-hosted Zero Trust Network Access platform. An endpoint agent enrolls a device with your
-organization's OmniSASE control plane and connects it to your private resources through WireGuard gateways.
+RustySASE is a self-hosted Zero Trust Network Access platform. An endpoint agent enrolls a device with your
+organization's RustySASE control plane and connects it to your private resources through WireGuard gateways.
 Your administrator provides the control plane URL and an enrollment token.
 
 > **Pre-release software.** Not independently security reviewed. Read each platform's status before deploying.
@@ -13,9 +13,9 @@ Your administrator provides the control plane URL and an enrollment token.
 
 | Platform | File | Status |
 |---|---|---|
-| **Linux** x86_64 | `omnisase-agent-<version>-linux-x86_64.tar.gz` | Validated, including real-network end-to-end tests. |
-| **Windows** 10/11 x64 | `OmniSASE-<version>-x64.msi` | Service, tunnel and tray app validated on Windows 10; installer **unsigned** (SmartScreen will warn). Full kill switch not yet validated. |
-| **macOS** 13+ (Apple Silicon and Intel) | `OmniSASE-<version>.dmg` | Developer ID signed and notarized. Extension install and enrollment validated; tunnel traffic not yet validated. |
+| **Linux** x86_64 | `rustysase-agent-<version>-linux-x86_64.tar.gz` | Validated, including real-network end-to-end tests. |
+| **Windows** 10/11 x64 | `RustySASE-<version>-x64.msi` | Service, tunnel and tray app validated on Windows 10; installer **unsigned** (SmartScreen will warn). Full kill switch not yet validated. |
+| **macOS** 13+ (Apple Silicon and Intel) | `RustySASE-<version>.dmg` | Developer ID signed and notarized. Extension install and enrollment validated; tunnel traffic not yet validated. |
 
 ## Verify your download
 
@@ -28,13 +28,13 @@ shasum -a 256 -c SHA256SUMS --ignore-missing
 
 ```powershell
 # Windows (compare with the value in SHA256SUMS)
-Get-FileHash .\OmniSASE-<version>-x64.msi -Algorithm SHA256
+Get-FileHash .\RustySASE-<version>-x64.msi -Algorithm SHA256
 ```
 
 On macOS you can also confirm the Apple notarization:
 
 ```sh
-spctl -a -t open --context context:primary-signature -v OmniSASE-<version>.dmg
+spctl -a -t open --context context:primary-signature -v RustySASE-<version>.dmg
 # expected: accepted, source=Notarized Developer ID
 ```
 
@@ -45,15 +45,15 @@ spctl -a -t open --context context:primary-signature -v OmniSASE-<version>.dmg
 Requires a kernel with WireGuard (5.6+), nftables, and systemd. Split DNS uses systemd-resolved.
 
 ```sh
-tar -xzf omnisase-agent-<version>-linux-x86_64.tar.gz
-cd omnisase-agent-<version>-linux-x86_64
+tar -xzf rustysase-agent-<version>-linux-x86_64.tar.gz
+cd rustysase-agent-<version>-linux-x86_64
 sudo install -m 755 omni-agentd omnictl /usr/local/bin/
 sudo install -m 644 omni-agentd.service /etc/systemd/system/
 sudo groupadd --system omnisase && sudo usermod -aG omnisase "$USER"   # users allowed to control the agent
 sudo systemctl daemon-reload && sudo systemctl enable --now omni-agentd
 
 read -rs TOKEN   # paste the enrollment token
-sudo OMNI_ENROLL_TOKEN="$TOKEN" omnictl enroll --server https://omnisase.example.com; unset TOKEN
+sudo OMNI_ENROLL_TOKEN="$TOKEN" omnictl enroll --server https://rustysase.example.com; unset TOKEN
 omnictl connect
 omnictl status
 omnictl login     # sign in, if your organization requires it
@@ -66,25 +66,25 @@ Interactive install: run the MSI and follow the prompts.
 Silent install with enrollment (Intune, Group Policy, RMM):
 
 ```powershell
-msiexec /i OmniSASE-<version>-x64.msi /qn SERVER_URL=https://omnisase.example.com ENROLL_TOKEN=<token> AUTO_CONNECT=1
+msiexec /i RustySASE-<version>-x64.msi /qn SERVER_URL=https://rustysase.example.com ENROLL_TOKEN=<token> AUTO_CONNECT=1
 ```
 
 The service deletes the stored token after it enrolls. Requires Windows 10 version 2004 (build 19041) or later.
 
 ### macOS
 
-1. Open the DMG and drag **OmniSASE** to **Applications**, then open it. A shield appears in the menu bar.
-2. Click the shield → **Install network extension…**, then approve OmniSASE in
+1. Open the DMG and drag **RustySASE** to **Applications**, then open it. A shield appears in the menu bar.
+2. Click the shield → **Install network extension…**, then approve RustySASE in
    **System Settings › General › Login Items & Extensions › Network Extensions** and allow the VPN configuration.
 3. Expand **Administration**, enter the server URL and token, click **Enroll** and approve the administrator prompt.
 4. Click **Connect**.
 
 Managed rollouts can pre-approve the extension and enroll through an MDM configuration profile. See your control
-plane's documentation (`/docs` on your OmniSASE server) under **Devices › macOS app**.
+plane's documentation (`/docs` on your RustySASE server) under **Devices › macOS app**.
 
 ## Documentation
 
-Full documentation, including enrollment, policies and troubleshooting, is served by your OmniSASE control plane at
+Full documentation, including enrollment, policies and troubleshooting, is served by your RustySASE control plane at
 `https://<your-server>/docs/`.
 
 ## Third-party components
